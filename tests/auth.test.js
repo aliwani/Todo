@@ -12,7 +12,7 @@ describe("POST /api/auth/signup", () => {
   if (
     ("rejects a duplicate email",
     async () => {
-      const res = await request(app).post("/api/autgg/signup").send(user);
+      const res = await request(app).post("/api/auth/signup").send(user);
 
       expect(res.statusCode).toBe(409);
     })
@@ -21,7 +21,7 @@ describe("POST /api/auth/signup", () => {
     ("password is too short",
     async () => {
       const res = await request(app)
-        .post("/api/autgg/signup")
+        .post("/api/auth/signup")
         .send({ ...user, password: "123" });
 
       expect(res.statusCode).toBe(400);
